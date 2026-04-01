@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Book – My Personal Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --paper: #f8f1e9;
+      --ink: #2d1b12;
+      --accent: #3a5f3f;
+      --accent2: #4a6d8a;
+      --border: #d8c3a5;
+      --shadow: 0 4px 14px rgba(0,0,0,0.09);
+      --card-bg: #fdfaf7;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.5;
+    }
+
+    /* Reuse your navbar styles */
+    .navbar { position: sticky; top:0; z-index:1000; background:white; border-bottom:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:1rem 2rem; }
+    .nav-container { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+    .site-title { font-family:Georgia,serif; font-size:1.9rem; font-weight:700; color:var(--ink); text-decoration:none; letter-spacing:-0.6px; }
+    .nav-links a { margin-left:1.8rem; color:#5c4033; text-decoration:none; font-family:system-ui,sans-serif; font-weight:500; font-size:0.98rem; transition:color 0.18s; }
+    .nav-links a:hover { color:var(--accent); }
+
+    main { max-width:900px; margin:3rem auto; padding:0 1.5rem; }
+    h1 { text-align:center; font-size:2.4rem; margin-bottom:2rem; color:var(--ink); }
+
+    .search-box { margin-bottom:3rem; }
+    .search-box input {
+      width:100%;
+      padding:1.2rem 1.5rem 1.2rem 4rem;
+      border:1px solid var(--border);
+      border-radius:10px;
+      font-size:1.15rem;
+      background:var(--card-bg);
+      box-shadow:inset 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .search-box input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 4px rgba(58,95,63,0.14); }
+
+    .search-icon { position:absolute; left:1.4rem; top:50%; transform:translateY(-50%); color:#8b6f5e; font-size:1.4rem; }
+
+    .book-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+      gap:1.8rem;
+    }
+
+    .book-result {
+      background:var(--card-bg);
+      border:1px solid var(--border);
+      border-radius:10px;
+      overflow:hidden;
+      transition:all 0.2s;
+      text-align:center;
+      padding:1rem;
+    }
+
+    .book-result:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:var(--accent); }
+
+    .book-cover {
+      height:240px;
+      background:#e2d5c0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:5rem;
+      color:#b89f7e88;
+      margin-bottom:1rem;
+    }
+
+    .book-title {
+      font-weight:600;
+      font-size:1.1rem;
+      margin-bottom:0.4rem;
+    }
+
+    .book-author {
+      color:#6b5544;
+      font-size:0.95rem;
+    }
+
+    .select-btn {
+      margin-top:1rem;
+      padding:0.6rem 1.4rem;
+      background:var(--accent);
+      color:white;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+    }
+
+    .select-btn:hover { background:#2f4f33; }
+
+    .or-divider {
+      text-align:center;
+      margin:3rem 0;
+      color:#8b6f5e;
+      font-style:italic;
+    }
+
+    .create-form {
+      background:var(--card-bg);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:2rem;
+      box-shadow:var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom:1.6rem;
+    }
+
+    label {
+      display:block;
+      margin-bottom:0.5rem;
+      font-weight:500;
+      color:#5c4033;
+    }
+
+    input, textarea {
+      width:100%;
+      padding:0.9rem 1.2rem;
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-size:1rem;
+    }
+
+    textarea { min-height:100px; }
+
+    .btn-submit {
+      width:100%;
+      padding:1rem;
+      background:var(--accent);
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:1.1rem;
+      cursor:pointer;
+    }
+
+    .btn-submit:hover { background:#2f4f33; }
+
+    .messages {
+      padding:1rem;
+      margin-bottom:1.5rem;
+      border-radius:8px;
+    }
+
+    .messages.success { background:#e8f5e9; color:#2e7d32; }
+    .messages.error { background:#ffebee; color:#c62828; }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="{% url 'home' %}" class="site-title">My Personal Library</a>
+    <div class="nav-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">Collection</a>
+      <a href="{% url 'book_add' %}">Add Book</a>
+      <a href="#">Notes</a>
+      <a href="{% url 'profile' username=user.username %}">Profile</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1>Add a New Book</h1>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="messages {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Search existing books -->
+  <div class="search-box position-relative">
+    <form method="get">
+      <i class="bi bi-search search-icon"></i>
+      {{ search_form.query }}
+    </form>
+  </div>
+
+  {% if existing_books %}
+    <h3 style="text-align:center; margin:2rem 0;">Found {{ existing_books.count }} books</h3>
+    <div class="book-grid">
+      {% for book in existing_books %}
+        <div class="book-result">
+          <div class="book-cover">📖</div>
+          <div class="book-title">{{ book.title }}</div>
+          <div class="book-author">{{ book.author }}</div>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="select_existing">
+            <input type="hidden" name="book_id" value="{{ book.id }}">
+            <button type="submit" class="select-btn">Add to Library</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="or-divider">— OR add a new book —</div>
+
+  <!-- Create new book form -->
+  <div class="create-form">
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_new">
+
+      <div class="form-group">
+        <label for="{{ create_form.title.id_for_label }}">Title</label>
+        {{ create_form.title }}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ create_form.author.id_for_label }}">Author</label>
+        {{ create_form.author }}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ create_form.summary.id_for_label }}">Summary</label>
+        {{ create_form.summary }}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ create_form.cover.id_for_label }}">Cover Image URL (optional)</label>
+        {{ create_form.cover }}
+      </div>
+
+      <button type="submit" class="btn-submit">Create & Add to Library</button>
+    </form>
+  </div>
+
+  <!-- Step 3: Set status/rating when book is selected -->
+  {% if selected_book %}
+    <div style="margin-top:3rem; padding:2rem; background:var(--card-bg); border:1px solid var(--border); border-radius:12px;">
+      <h3 style="text-align:center;">Adding: {{ selected_book.title }} by {{ selected_book.author }}</h3>
+
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_to_library">
+        <input type="hidden" name="book_id" value="{{ selected_book.id }}">
+
+        {{ userbook_form.as_p }}
+
+        <button type="submit" class="btn-submit" style="margin-top:1.5rem;">Add to My Library</button>
+      </form>
+    </div>
+  {% endif %}
+</main>
+
+<footer style="margin-top:4rem;">
+  Your personal library — organized, quiet, and always open.<br>
+  <small>© 2026 • {{ user.username|default:"Reader" }}</small>
+</footer>
+
+</body>
+</html>

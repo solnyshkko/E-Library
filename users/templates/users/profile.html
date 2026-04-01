@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ profile.username }} – My Personal Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --paper:    #f8f1e9;
+      --ink:      #2d1b12;
+      --accent:   #3a5f3f;
+      --accent2:  #4a6d8a;
+      --border:   #d8c3a5;
+      --shadow:   0 4px 14px rgba(0,0,0,0.09);
+      --card-bg:  #fdfaf7;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.5;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 1rem 2rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-title {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.6px;
+    }
+
+    .nav-links a {
+      margin-left: 1.8rem;
+      color: #5c4033;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 0.98rem;
+      transition: color 0.18s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Profile Header */
+    .profile-header {
+      background: linear-gradient(rgba(248,241,233,0.94), rgba(248,241,233,0.88)),
+                  url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=2340') center/cover;
+      padding: 7rem 1.5rem 4rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+      box-shadow: var(--shadow);
+      background: #e2d5c0;
+    }
+
+    .profile-avatar-placeholder {
+      font-size: 5rem;
+      line-height: 140px;
+      color: #b89f7e88;
+      text-align: center;
+    }
+
+    .avatar-edit-icon {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: var(--accent);
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+
+    .avatar-edit-icon:hover {
+      transform: scale(1.1);
+      background: #2f4f33;
+    }
+
+    .profile-name {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .profile-username {
+      font-size: 1.3rem;
+      color: #6b5544;
+      font-family: system-ui, sans-serif;
+      margin-bottom: 1rem;
+    }
+
+    .profile-bio {
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.1rem;
+      color: #4a3c32;
+      font-family: system-ui, sans-serif;
+    }
+
+    .profile-meta {
+      font-size: 0.95rem;
+      color: #8b6f5e;
+      margin-bottom: 1.8rem;
+    }
+
+    .visibility-badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: system-ui, sans-serif;
+    }
+
+    .visibility-public  { background: #e8f5e9; color: #2e7d32; }
+    .visibility-private { background: #fff3e0; color: #e65100; }
+
+    .edit-profile-btn,
+    .follow-btn {
+      padding: 0.7rem 1.6rem;
+      border-radius: 6px;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+      margin: 0.5rem;
+    }
+
+    .edit-profile-btn {
+      background: var(--accent2);
+      color: white;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .edit-profile-btn:hover {
+      background: #3a5a75;
+    }
+
+    .follow-btn {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .follow-btn.following {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    /* Stats */
+    .profile-stats {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: #6b5544;
+      font-family: system-ui, sans-serif;
+    }
+
+    /* Tabs */
+    .tabs {
+      max-width: 1100px;
+      margin: 2.5rem auto 1rem;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+    }
+
+    .tab {
+      padding: 0.9rem 0;
+      font-size: 1.1rem;
+      color: #6b5544;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.18s;
+    }
+
+    .tab:hover,
+    .tab.active {
+      color: var(--accent);
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* Content area */
+    .profile-content {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #8b6f5e;
+      font-style: italic;
+      padding: 4rem 1rem;
+      font-size: 1.15rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      color: #8b6f5e;
+      border-top: 1px solid var(--border);
+      background: #fdfaf7;
+      font-size: 0.98rem;
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 640px) {
+      .profile-name { font-size: 2.1rem; }
+      .profile-avatar { width: 120px; height: 120px; }
+      .tab-list { gap: 1.2rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="{% url 'home' %}" class="site-title">My Personal Library</a>
+    <div class="nav-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">Collection</a>
+      <a href="{% url 'book_add' %}">Add Book</a>
+      <a href="#">Notes</a>
+      <a href="{% url 'profile' username=user.username %}">Profile</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="profile-header">
+    <div>
+      <div class="profile-avatar-container">
+        {% if profile.profile_picture %}
+          <img src="{{ profile.profile_picture.url }}" alt="{{ profile.username }}" class="profile-avatar">
+        {% else %}
+          <div class="profile-avatar profile-avatar-placeholder">📖</div>
+        {% endif %}
+
+        {% if user == profile %}
+          <!-- Camera icon to trigger upload -->
+          <label for="profile-picture-upload" class="avatar-edit-icon" title="Change profile picture">
+            <i class="bi bi-camera-fill"></i>
+          </label>
+
+          <!-- Hidden upload form (auto-submit on file select) -->
+          <form id="profile-picture-form" method="post" enctype="multipart/form-data" action="{% url 'edit_profile' %}">
+            {% csrf_token %}
+            <input type="file" id="profile-picture-upload" name="profile_picture" accept="image/*" style="display:none;">
+            <button type="submit" id="upload-submit" style="display:none;">Upload</button>
+          </form>
+
+          <script>
+            document.getElementById('profile-picture-upload').addEventListener('change', function() {
+              document.getElementById('upload-submit').click();
+            });
+          </script>
+        {% endif %}
+      </div>
+
+      <h1 class="profile-name">{{ profile.username }}</h1>
+      <div class="profile-username">@{{ profile.username }}</div>
+
+      {% if profile.bio %}
+        <p class="profile-bio">{{ profile.bio|linebreaksbr }}</p>
+      {% endif %}
+
+      <div class="profile-meta">
+        Member since {{ profile.created_at|date:"F Y" }}
+        • <span class="visibility-badge {% if profile.library_visibility == 'PUBLIC' %}visibility-public{% else %}visibility-private{% endif %}">
+          {{ profile.get_library_visibility_display }}
+        </span>
+      </div>
+
+      <div>
+        {% if user.is_authenticated and user != profile %}
+          <form method="post" action="{% url 'toggle_follow' profile.username %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="follow-btn {% if is_following %}following{% endif %}">
+              {% if is_following %}Following{% else %}Follow{% endif %}
+            </button>
+          </form>
+        {% endif %}
+
+        {% if user == profile %}
+          <a href="{% url 'edit_profile' %}" class="edit-profile-btn">
+            Edit Profile
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-stats">
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.total_books }}</div>
+      <div class="stat-label">Books in Library</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.reading_now }}</div>
+      <div class="stat-label">Reading Now</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ stats.finished }}</div>
+      <div class="stat-label">Finished</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ followers_count }}</div>
+      <div class="stat-label">Followers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">{{ following_count }}</div>
+      <div class="stat-label">Following</div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <div class="tab-list">
+      <a href="?tab=collection" class="tab {% if active_tab == 'collection' %}active{% endif %}">Collection</a>
+      <a href="?tab=reading" class="tab {% if active_tab == 'reading' %}active{% endif %}">Reading Now</a>
+      <a href="?tab=notes" class="tab {% if active_tab == 'notes' %}active{% endif %}">Notes</a>
+      <a href="?tab=wishlist" class="tab {% if active_tab == 'wishlist' %}active{% endif %}">Wishlist</a>
+    </div>
+  </nav>
+
+  <section class="profile-content">
+    {% if active_tab == 'collection' or not active_tab %}
+      <h2 class="section-title" style="text-align:center; margin-bottom:2rem;">All Books</h2>
+      {% if books %}
+        <div class="recent-grid">
+          {% for book in books %}
+            <a href="{{ book.get_absolute_url }}" class="book-card">
+              <div class="cover">
+                {% if book.cover %}
+                  <img src="{{ book.cover.url }}" alt="{{ book.title }}" style="width:100%;height:100%;object-fit:cover;">
+                {% else %}
+                  📖
+                {% endif %}
+              </div>
+              <div class="info">
+                <div class="book-title">{{ book.title }}</div>
+                <div class="book-author">{{ book.author }}</div>
+                <span class="added">Added {{ book.created_at|timesince }} ago</span>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-state">No books in the library yet.</p>
+      {% endif %}
+
+    {% elif active_tab == 'reading' %}
+      <h2 class="section-title" style="text-align:center; margin-bottom:2rem;">Currently Reading</h2>
+      {% if reading_books %}
+        <div class="horizontal-shelf">
+          {% for book in reading_books %}
+            <a href="{{ book.get_absolute_url }}" class="book-spine">
+              <div class="title">{{ book.title }}</div>
+              <div class="author">{{ book.author }}</div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-state">No books currently being read.</p>
+      {% endif %}
+
+    {% elif active_tab == 'notes' %}
+      <h2 class="section-title" style="text-align:center; margin-bottom:2rem;">Recent Notes</h2>
+      {% if notes %}
+        {% for note in notes %}
+          <a href="{{ note.get_absolute_url }}" class="note-card">
+            <div class="note-title">{{ note.book.title }}</div>
+            <div class="excerpt">{{ note.content|truncatewords:35 }}</div>
+          </a>
+        {% endfor %}
+      {% else %}
+        <p class="empty-state">No notes written yet.</p>
+      {% endif %}
+
+    {% elif active_tab == 'wishlist' %}
+      <h2 class="section-title" style="text-align:center; margin-bottom:2rem;">Wishlist</h2>
+      {% if wishlist_books %}
+        <div class="recent-grid">
+          {% for book in wishlist_books %}
+            <a href="{{ book.get_absolute_url }}" class="book-card">
+              <div class="cover">📖</div>
+              <div class="info">
+                <div class="book-title">{{ book.title }}</div>
+                <div class="book-author">{{ book.author }}</div>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-state">Wishlist is empty.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+
+</main>
+
+<footer>
+  Your personal library — organized, quiet, and always open.<br>
+  <small>© 2026 • {{ profile.username }}</small>
+</footer>
+
+</body>
+</html>

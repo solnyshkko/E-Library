@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Book – My Personal Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --paper: #f8f1e9;
+      --ink: #2d1b12;
+      --accent: #3a5f3f;
+      --accent2: #4a6d8a;
+      --border: #d8c3a5;
+      --shadow: 0 4px 14px rgba(0,0,0,0.09);
+      --card-bg: #fdfaf7;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { background: var(--paper); color: var(--ink); font-family: Georgia, serif; }
+    .container { max-width: 900px; margin: 4rem auto; padding: 0 1.5rem; }
+    h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+    .author { font-size: 1.4rem; color: #6b5544; }
+    .cover { max-width: 300px; margin: 2rem auto; }
+    .summary { font-size: 1.15rem; line-height: 1.6; margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ book.title }}</h1>
+    <div class="author">by {{ book.author }}</div>
+
+    {% if book.cover %}
+      <img src="{{ book.cover }}" alt="{{ book.title }}" class="cover">
+    {% else %}
+      <div class="cover" style="height:400px; background:#e2d5c0; display:flex; align-items:center; justify-content:center; font-size:10rem; color:#b89f7e88;">
+        📖
+      </div>
+    {% endif %}
+
+    {% if book.summary %}
+      <p class="summary">{{ book.summary|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if userbook %}
+      <p>Your status: <strong>{{ userbook.get_status_display }}</strong></p>
+      {% if userbook.rating %}
+        <p>Rating: {{ userbook.rating }}/5</p>
+      {% endif %}
+    {% else %}
+      <p>Not in your library yet.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">Back to Home</a>
+  </div>
+</body>
+</html>

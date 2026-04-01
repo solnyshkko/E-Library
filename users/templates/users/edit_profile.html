@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Profile – My Personal Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --paper: #f8f1e9;
+      --ink: #2d1b12;
+      --accent: #3a5f3f;
+      --accent2: #4a6d8a;
+      --border: #d8c3a5;
+      --shadow: 0 4px 14px rgba(0,0,0,0.09);
+      --card-bg: #fdfaf7;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.5;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 1rem 2rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-title {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.6px;
+    }
+
+    .nav-links a {
+      margin-left: 1.8rem;
+      color: #5c4033;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 0.98rem;
+      transition: color 0.18s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    main {
+      min-height: calc(100vh - 200px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+
+    .edit-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3rem 2.5rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+      color: #5c4033;
+      font-family: system-ui, sans-serif;
+      font-size: 1rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select,
+    input[type="file"] {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: white;
+      font-family: system-ui, sans-serif;
+      transition: all 0.18s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(58,95,63,0.12);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .current-photo {
+      max-width: 140px;
+      border-radius: 50%;
+      margin: 1rem auto 1.5rem;
+      display: block;
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .current-photo-placeholder {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #e2d5c0;
+      margin: 1rem auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: #b89f7e88;
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 1.1rem;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1rem;
+    }
+
+    .btn-save:hover {
+      background: #2f4f33;
+      transform: translateY(-2px);
+    }
+
+    .btn-cancel {
+      display: block;
+      text-align: center;
+      margin-top: 1.8rem;
+      color: var(--accent);
+      font-size: 1rem;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+    }
+
+    .btn-cancel:hover {
+      text-decoration: underline;
+    }
+
+    .messages {
+      padding: 1rem;
+      margin-bottom: 1.8rem;
+      border-radius: 8px;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+      font-size: 0.98rem;
+    }
+
+    .messages.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+
+    .messages.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      color: #8b6f5e;
+      border-top: 1px solid var(--border);
+      background: #fdfaf7;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 640px) {
+      .edit-container {
+        padding: 2rem 1.5rem;
+      }
+      h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="{% url 'home' %}" class="site-title">My Personal Library</a>
+    <div class="nav-links">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="#">Collection</a>
+      <a href="#">Add Book</a>
+      <a href="#">Notes</a>
+      <a href="{% url 'profile' username=user.username %}">Profile</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="edit-container">
+    <h2>Edit Your Profile</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="messages {{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Profile Picture -->
+      <div class="form-group">
+        <label>Current Profile Picture</label>
+        {% if user.profile_picture %}
+          <img src="{{ user.profile_picture.url }}" alt="Current photo" class="current-photo">
+        {% else %}
+          <div class="current-photo-placeholder">📖</div>
+        {% endif %}
+        <label for="{{ form.profile_picture.id_for_label }}">Change Picture</label>
+        {{ form.profile_picture }}
+        {{ form.profile_picture.errors }}
+        <small style="color:#8b6f5e; display:block; margin-top:0.5rem;">Max 2MB — JPG, PNG, GIF</small>
+      </div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+        {{ form.username.errors }}
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+      </div>
+
+      <!-- Bio -->
+      <div class="form-group">
+        <label for="{{ form.bio.id_for_label }}">Bio</label>
+        {{ form.bio }}
+        {{ form.bio.errors }}
+      </div>
+
+      <!-- Library Visibility -->
+      <div class="form-group">
+        <label for="{{ form.library_visibility.id_for_label }}">Library Visibility</label>
+        {{ form.library_visibility }}
+        {{ form.library_visibility.errors }}
+      </div>
+
+      <button type="submit" class="btn-save">Save Changes</button>
+    </form>
+
+    <a href="{% url 'profile' username=user.username %}" class="btn-cancel">Cancel / Back to Profile</a>
+  </div>
+</main>
+
+<footer>
+  Your personal library — organized, quiet, and always open.<br>
+  <small>© 2026 • {{ user.username|default:"Reader" }}</small>
+</footer>
+
+</body>
+</html>

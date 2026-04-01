@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Personal Library – Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --paper: #f8f1e9;
+      --ink: #2d1b12;
+      --accent: #3a5f3f;
+      --accent2: #4a6d8a;
+      --border: #d8c3a5;
+      --shadow: 0 4px 14px rgba(0,0,0,0.09);
+      --card-bg: #fdfaf7;
+    }
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.48;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 1rem 2rem;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-title {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.6px;
+    }
+    .nav-links a {
+      margin-left: 1.8rem;
+      color: #5c4033;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 500;
+      font-size: 0.98rem;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); }
+    .hero {
+      background:
+        linear-gradient(rgba(248,241,233,0.94), rgba(248,241,233,0.90)),
+        url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=2340') center/cover;
+      padding: 9rem 1.5rem 6rem;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.1rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      color: var(--ink);
+      letter-spacing: -0.8px;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: #6b5544;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      font-family: system-ui, sans-serif;
+    }
+    .catalog-search {
+      max-width: 620px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .catalog-search input {
+      width: 100%;
+      padding: 1.25rem 1.5rem 1.25rem 3.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1.15rem;
+      background: white;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.04);
+      font-family: system-ui, sans-serif;
+    }
+    .catalog-search input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(58,95,63,0.14);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1.3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8b6f5e;
+      font-size: 1.4rem;
+    }
+    .stats {
+      max-width: 1100px;
+      margin: 3.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.4rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.6rem 1.2rem;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+    .stat-number {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 1rem;
+      color: #6b5544;
+      font-family: system-ui, sans-serif;
+    }
+    .section {
+      padding: 4rem 1.5rem;
+    }
+    .section.dark {
+      background: #f5efe6;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+    .shelf {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.3rem;
+      padding-bottom: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      scroll-snap-type: x proximity;
+    }
+    .shelf::-webkit-scrollbar { height: 8px; }
+    .shelf::-webkit-scrollbar-thumb {
+      background: #b89f7e80;
+      border-radius: 4px;
+    }
+    .book-spine {
+      width: 120px;
+      flex: 0 0 120px;
+      height: 340px;
+      background: linear-gradient(135deg, #e8d9c5, #d9c2a8);
+      border: 1px solid #b89f7e;
+      border-radius: 5px 5px 9px 9px;
+      padding: 1.4rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--ink);
+      box-shadow: 3px 5px 12px rgba(0,0,0,0.16);
+      text-decoration: none;
+      transition: all 0.24s ease;
+    }
+    .book-spine:hover {
+      transform: translateY(-10px) rotate(-1.8deg);
+      box-shadow: 8px 16px 28px rgba(0,0,0,0.2);
+    }
+    .book-spine .title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.7rem;
+    }
+    .book-spine .author {
+      font-size: 0.92rem;
+      opacity: 0.88;
+      font-family: system-ui, sans-serif;
+    }
+    .empty {
+      text-align: center;
+      color: #8b6f5e;
+      font-style: italic;
+      font-size: 1.15rem;
+      padding: 4rem 1rem;
+    }
+    .recent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1.8rem 1.4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .book-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.22s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+    .cover {
+      height: 240px;
+      background: #e2d5c0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: #b89f7e88;
+    }
+    .info {
+      padding: 1.1rem;
+    }
+    .book-title {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+    }
+    .book-author {
+      color: #6b5544;
+      font-size: 0.96rem;
+      font-family: system-ui, sans-serif;
+    }
+    .added {
+      font-size: 0.84rem;
+      color: #9c836a;
+      margin-top: 0.6rem;
+      display: block;
+    }
+    .note-card {
+      background: #fefcf9;
+      border-left: 5px solid var(--accent);
+      padding: 1.5rem;
+      margin-bottom: 1.6rem;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .note-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .excerpt {
+      color: #4a3c32;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      color: #8b6f5e;
+      border-top: 1px solid var(--border);
+      background: #fdfaf7;
+      font-size: 0.98rem;
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.4rem; }
+      .hero p { font-size: 1.1rem; }
+      .book-spine { width: 100px; flex: 0 0 100px; height: 310px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="{% url 'home' %}" class="site-title">BOOKINA</a>
+    <div class="nav-links">
+      <a href="{% url 'home' %}" class="active">Home</a>
+      <a href="#">Collection</a>
+      <a href="{% url 'book_add' %}">Add Book</a>
+      <a href="#">Notes</a>
+      <a href="{% url 'profile' username=user.username %}">Profile</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>Welcome back{% if user.first_name %} {{ user.first_name }}{% endif %} to your library</h1>
+    <p>A quiet place to organize, track, and reflect on your reading.</p>
+
+    <form class="catalog-search" method="get" action="#">
+      <i class="bi bi-search search-icon"></i>
+      <input type="search" name="q" placeholder="Search by title, author, tags…" autocomplete="off">
+    </form>
+  </section>
+
+  <section class="stats">
+    <a href="#" class="stat-card">
+      <div class="stat-number">{{ stats.total_books|default:0 }}</div>
+      <div class="stat-label">Total Books</div>
+    </a>
+    <a href="#?status=CURRENTLY_READING" class="stat-card">
+      <div class="stat-number">{{ stats.reading|default:0 }}</div>
+      <div class="stat-label">Currently Reading</div>
+    </a>
+    <a href="#?status=FINISHED" class="stat-card">
+      <div class="stat-number">{{ stats.finished|default:0 }}</div>
+      <div class="stat-label">Finished</div>
+    </a>
+    <a href="#?status=TBR" class="stat-card">
+      <div class="stat-number">{{ stats.wishlist|default:0 }}</div>
+      <div class="stat-label">Wishlist</div>
+    </a>
+  </section>
+
+  <section class="section dark">
+    <h2 class="section-title">Continue Reading</h2>
+
+    {% if currently_reading %}
+      <div class="shelf">
+        {% for ub in currently_reading %}
+          <a href="{% url 'book_detail' pk=ub.book.id %}" class="book-spine">  <!-- adjust URL name -->
+            <div class="title">{{ ub.book.title|truncatechars:38 }}</div>
+            <div class="author">{{ ub.book.author|default:"—" }}</div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">This shelf is quiet — start a new book.</p>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Recently Added to the Library</h2>
+
+    {% if recent_books %}
+      <div class="recent-grid">
+        {% for ub in recent_books %}
+          <a href="{% url 'book_detail' pk=ub.book.id %}" class="book-card">  <!-- adjust URL name -->
+            <div class="cover">
+              {% if ub.book.cover %}
+                <img src="{{ ub.book.cover }}" alt="{{ ub.book.title }}" style="width:100%;height:100%;object-fit:cover;">
+              {% else %}
+                📖
+              {% endif %}
+            </div>
+            <div class="info">
+              <div class="book-title">{{ ub.book.title|truncatechars:45 }}</div>
+              <div class="book-author">{{ ub.book.author|default:"—" }}</div>
+              <span class="added">Added {{ ub.added_at|timesince }} ago</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">Your library is still very new…</p>
+    {% endif %}
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Library Notes</h2>
+
+    {% if recent_notes %}
+      {% for note in recent_notes %}
+        <a href="#" class="note-card">
+          <div class="note-title">{{ note.book.title|default:"Untitled" }}</div>
+          <div class="excerpt">
+            {{ note.content|truncatewords:32|default:"No content yet" }}
+          </div>
+        </a>
+      {% endfor %}
+    {% else %}
+      <p class="empty">No notes yet — your thoughts will appear here as you capture them.</p>
+    {% endif %}
+  </section>
+
+</main>
+
+<footer>
+  Your personal library — organized, quiet, and always open.<br>
+  <small>© {{ current_year }} • {{ user.username|default:"Reader" }}</small>
+</footer>
+
+</body>
+</html>
